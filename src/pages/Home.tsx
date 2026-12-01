@@ -49,8 +49,8 @@ export function Home() {
             <h1>{t('Installation, entretien et modernisation d’ascenseurs.')}</h1>
             <p className="hero-intro">{t('Nous installons, entretenons et modernisons des ascenseurs pour les immeubles, les maisons et les professionnels.')}</p>
             <div className="hero-actions">
-              <Link className="button button-red" to="/#contact">{t('Demander un devis')} <ArrowRight size={17} /></Link>
-              <Link className="button button-outline" to="/#ascenseurs">{t('Voir les ascenseurs')}</Link>
+              <Link className="button button-red" to="/contact">{t('Demander un devis')} <ArrowRight size={17} /></Link>
+              <Link className="button button-outline" to="/ascenseurs">{t('Voir les ascenseurs')}</Link>
             </div>
           </div>
           <HeroElevatorVisual />
@@ -58,9 +58,9 @@ export function Home() {
       </section>
 
       <section className="service-tiles" aria-label={t('Nos services')}>
-        <Link to="/#ascenseurs" className="service-tile tile-navy"><h2>{t('Ascenseurs')}</h2><p>{t('Des ascenseurs pour immeubles, maisons et locaux professionnels.')}</p><strong>{t('En savoir plus')} <ArrowRight size={16} /></strong></Link>
-        <Link to="/#services" className="service-tile tile-deep"><h2>{t('Entretien et dépannage')}</h2><p>{t('Nous faisons les visites d’entretien et intervenons en cas de panne.')}</p><strong>{t('En savoir plus')} <ArrowRight size={16} /></strong></Link>
-        <Link to="/#modernisation" className="service-tile tile-blue"><h2>{t(modernisationTitle)}</h2><p>{t("Nous remplaçons les portes, la cabine ou les commandes d'un ascenseur ancien.")}</p><strong>{t('En savoir plus')} <ArrowRight size={16} /></strong></Link>
+        <Link to="/ascenseurs" className="service-tile tile-navy"><h2>{t('Ascenseurs')}</h2><p>{t('Des ascenseurs pour immeubles, maisons et locaux professionnels.')}</p><strong>{t('En savoir plus')} <ArrowRight size={16} /></strong></Link>
+        <Link to="/services" className="service-tile tile-deep"><h2>{t('Entretien et dépannage')}</h2><p>{t('Nous faisons les visites d’entretien et intervenons en cas de panne.')}</p><strong>{t('En savoir plus')} <ArrowRight size={16} /></strong></Link>
+        <Link to="/modernisation" className="service-tile tile-blue"><h2>{t(modernisationTitle)}</h2><p>{t("Nous remplaçons les portes, la cabine ou les commandes d'un ascenseur ancien.")}</p><strong>{t('En savoir plus')} <ArrowRight size={16} /></strong></Link>
       </section>
 
       <section id="ascenseurs"><Ascenseurs /></section>

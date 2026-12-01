@@ -22,8 +22,8 @@ const productItems: DropdownItem[] = [
 ];
 
 const serviceItems: DropdownItem[] = [
-  { to: '/services#maintenance', title: 'Maintenance', description: 'Prévenir les arrêts et prolonger la durée de vie.' },
-  { to: '/services#depannage', title: 'Dépannage', description: 'Une réponse claire quand l’ascenseur s’arrête.' },
+  { to: '/services', title: 'Maintenance', description: 'Prévenir les arrêts et prolonger la durée de vie.' },
+  { to: '/services', title: 'Dépannage', description: 'Une réponse claire quand l’ascenseur s’arrête.' },
 ];
 
 function Dropdown({ label, items }: { label: string; items: DropdownItem[] }) {
@@ -38,7 +38,7 @@ function Dropdown({ label, items }: { label: string; items: DropdownItem[] }) {
       </button>
       <div className="dropdown-menu">
         {items.map((item) => (
-          <NavLink key={item.to} to={item.to} className="dropdown-link">
+          <NavLink key={`${item.to}-${item.title}`} to={item.to} className="dropdown-link">
             <strong>{t(item.title)}</strong>
             <span>{t(item.description)}</span>
           </NavLink>
