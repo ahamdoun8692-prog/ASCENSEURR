@@ -1,4 +1,5 @@
 import { MapPin, Phone, Clock3 } from 'lucide-react';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const items = [
   { icon: MapPin, text: 'Bureau 44, 158 Rue Sidi Ghanem, Marrakech' },
@@ -7,13 +8,15 @@ const items = [
 ];
 
 function TopBarContent() {
+  const { t } = useLanguage();
+
   return (
     <div className="topbar-content">
       {items.map(({ icon: Icon, text, href }, index) => (
-        <div className="topbar-item" key={text}>
+        <div className="topbar-item" key={`${text}-${index}`}>
           {<span className="topbar-dot" aria-hidden="true" />}
           <Icon size={13} strokeWidth={1.8} aria-hidden="true" />
-          {href ? <a href={href}>{text}</a> : <span>{text}</span>}
+          {href ? <a href={href}>{t(text)}</a> : <span>{t(text)}</span>}
         </div>
       ))}
     </div>
@@ -21,8 +24,10 @@ function TopBarContent() {
 }
 
 export function TopBar() {
+  const { t } = useLanguage();
+
   return (
-    <div className="topbar" aria-label="Informations pratiques">
+    <div className="topbar" aria-label={t('Informations pratiques')}>
       <div className="topbar-viewport">
         <div className="topbar-track">
           <TopBarContent />

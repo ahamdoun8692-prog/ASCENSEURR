@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { TopBar } from '@/components/TopBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const pageMeta: Record<string, { title: string; description: string }> = {
   '/': { title: 'Vemic Concept Ascenseur — Marrakech', description: 'Installation, maintenance et modernisation d’ascenseurs à Marrakech pour les immeubles, maisons et professionnels.' },
@@ -17,6 +18,7 @@ const pageMeta: Record<string, { title: string; description: string }> = {
 };
 
 export function Layout() {
+  const { t } = useLanguage();
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const savedTheme = localStorage.getItem('vemic-theme');
     if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
@@ -31,16 +33,19 @@ export function Layout() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
     const metadata = pageMeta[location.pathname] ?? pageMeta['/'];
-    document.title = metadata.title;
+    document.title = t(metadata.title);
     let description = document.querySelector('meta[name="description"]');
     if (!description) {
       description = document.createElement('meta');
       description.setAttribute('name', 'description');
       document.head.appendChild(description);
     }
-    description.setAttribute('content', metadata.description);
-  }, [location.pathname, location.hash]);
+    description.setAttribute('content', t(metadata.description));
+  }, [location.pathname, location.hash, t]);
 
   return (
     <div className="app-shell min-h-screen">

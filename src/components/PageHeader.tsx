@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 type PageHeaderProps = {
   title: string;
@@ -6,16 +7,18 @@ type PageHeaderProps = {
 };
 
 export function PageHeader({ title, intro }: PageHeaderProps) {
+  const { t } = useLanguage();
+
   return (
     <section className="page-header">
       <div className="container">
-        <nav className="breadcrumb" aria-label="Fil d’Ariane">
-          <Link to="/">Accueil</Link>
+        <nav className="breadcrumb" aria-label={t('Fil d’Ariane')}>
+          <Link to="/">{t('Accueil')}</Link>
           <span aria-hidden="true">/</span>
-          <span>{title}</span>
+          <span>{t(title)}</span>
         </nav>
-        <h1>{title}</h1>
-        <p>{intro}</p>
+        <h1>{t(title)}</h1>
+        <p>{t(intro)}</p>
       </div>
     </section>
   );

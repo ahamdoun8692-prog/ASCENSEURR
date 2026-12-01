@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 type HeaderProps = {
   theme: 'light' | 'dark';
@@ -26,6 +28,7 @@ const serviceItems: DropdownItem[] = [
 
 function Dropdown({ label, items }: { label: string; items: DropdownItem[] }) {
   const location = useLocation();
+  const { t } = useLanguage();
   const isActive = items.some((item) => location.pathname === item.to.split('#')[0]);
 
   return (
@@ -36,8 +39,8 @@ function Dropdown({ label, items }: { label: string; items: DropdownItem[] }) {
       <div className="dropdown-menu">
         {items.map((item) => (
           <NavLink key={item.to} to={item.to} className="dropdown-link">
-            <strong>{item.title}</strong>
-            <span>{item.description}</span>
+            <strong>{t(item.title)}</strong>
+            <span>{t(item.description)}</span>
           </NavLink>
         ))}
       </div>
@@ -52,6 +55,7 @@ function MobileLink({ to, children, onClick }: { to: string; children: string; o
 export function Header({ theme, onToggleTheme }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const { t } = useLanguage();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -65,39 +69,41 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link to="/" className="brand" aria-label="Vemic Concept Ascenseur, accueil">
-          <img src={theme === 'light' ? '/logo-dark.png' : '/logo-light.png'} alt="" />
-          <span><strong>Vemic Concept</strong><small>Ascenseurs</small></span>
+        <Link to="/" className="brand" aria-label={t('Vemic Concept Ascenseur, accueil')}>
+          <img className="site-logo" src={theme === 'light' ? '/favicon.png' : '/logo-light.png'} alt="" />
+          <span><strong>Vemic Concept</strong><small>{t('Ascenseurs')}</small></span>
         </Link>
 
-        <nav className="desktop-nav" aria-label="Navigation principale">
-          <Dropdown label="Ascenseurs" items={productItems} />
-          <NavLink to="/modernisation" className="main-nav-link">Modernisation</NavLink>
-          <Dropdown label="Services" items={serviceItems} />
-          <NavLink to="/segments" className="main-nav-link">Segments</NavLink>
-          <NavLink to="/a-propos" className="main-nav-link">À propos</NavLink>
-          <NavLink to="/avis" className="main-nav-link">Avis clients</NavLink>
-          <NavLink to="/contact" className="button button-red header-contact">Contact</NavLink>
+        <nav className="desktop-nav" aria-label={t('Navigation principale')}>
+          <Dropdown label={t('Ascenseurs')} items={productItems} />
+          <NavLink to="/modernisation" className="main-nav-link">{t('Modernisation')}</NavLink>
+          <Dropdown label={t('Services')} items={serviceItems} />
+          <NavLink to="/segments" className="main-nav-link">{t('Segments')}</NavLink>
+          <NavLink to="/a-propos" className="main-nav-link">{t('À propos')}</NavLink>
+          <NavLink to="/avis" className="main-nav-link">{t('Avis clients')}</NavLink>
+          <NavLink to="/contact" className="button button-red header-contact">{t('Contact')}</NavLink>
+          <LanguageSwitcher />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </nav>
 
         <div className="mobile-actions">
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-          <button className="menu-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}>
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          <LanguageSwitcher />
+          <button className="menu-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={t(menuOpen ? 'Fermer le menu' : 'Ouvrir le menu')}>
+            {menuOpen ? <X size={22} /> : <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14" /></svg>}
           </button>
         </div>
       </div>
       <div id="mobile-navigation" className={`mobile-drawer${menuOpen ? ' is-open' : ''}`}>
-        <nav className="container mobile-nav" aria-label="Navigation mobile">
-          <MobileLink to="/ascenseurs" onClick={() => setMenuOpen(false)}>Ascenseurs de personnes</MobileLink>
-          <MobileLink to="/monte-charges" onClick={() => setMenuOpen(false)}>Monte-charges</MobileLink>
-          <MobileLink to="/modernisation" onClick={() => setMenuOpen(false)}>Modernisation</MobileLink>
-          <MobileLink to="/services" onClick={() => setMenuOpen(false)}>Services</MobileLink>
-          <MobileLink to="/segments" onClick={() => setMenuOpen(false)}>Segments</MobileLink>
-          <MobileLink to="/a-propos" onClick={() => setMenuOpen(false)}>À propos</MobileLink>
-          <MobileLink to="/avis" onClick={() => setMenuOpen(false)}>Avis clients</MobileLink>
-          <Link to="/contact" className="button button-red mobile-contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+        <nav className="container mobile-nav" aria-label={t('Navigation mobile')}>
+          <MobileLink to="/ascenseurs" onClick={() => setMenuOpen(false)}>{t('Ascenseurs de personnes')}</MobileLink>
+          <MobileLink to="/monte-charges" onClick={() => setMenuOpen(false)}>{t('Monte-charges')}</MobileLink>
+          <MobileLink to="/modernisation" onClick={() => setMenuOpen(false)}>{t('Modernisation')}</MobileLink>
+          <MobileLink to="/services" onClick={() => setMenuOpen(false)}>{t('Services')}</MobileLink>
+          <MobileLink to="/segments" onClick={() => setMenuOpen(false)}>{t('Segments')}</MobileLink>
+          <MobileLink to="/a-propos" onClick={() => setMenuOpen(false)}>{t('À propos')}</MobileLink>
+          <MobileLink to="/avis" onClick={() => setMenuOpen(false)}>{t('Avis clients')}</MobileLink>
+          <Link to="/contact" className="button button-red mobile-contact" onClick={() => setMenuOpen(false)}>{t('Contact')}</Link>
         </nav>
       </div>
     </header>
