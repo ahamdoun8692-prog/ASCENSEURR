@@ -32,6 +32,9 @@ export function Contact() {
         <SocialLinks />
       </aside>
     </div></section>
-    <section className="map-section"><div className="container"><iframe title={t('Localisation de Vemic Concept Ascenseur à Marrakech')} src="https://www.google.com/maps?q=31.6643054,-8.0378459&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div></section>
+    <section className="map-section"><div className="container">
+      <iframe title={t('Localisation de Vemic Concept Ascenseur à Marrakech')} src="https://www.google.com/maps?q=31.6643054,-8.0378459&z=17&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+      <a className="text-link" href="https://maps.app.goo.gl/JWSd8A7UZeia4C2Z6" target="_blank" rel="noopener noreferrer">{t('Google Maps')}</a>
+    </div></section>
   </>;
 }
